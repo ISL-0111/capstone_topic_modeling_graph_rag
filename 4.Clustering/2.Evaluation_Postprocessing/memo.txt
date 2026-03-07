@@ -1,0 +1,2 @@
+1. How to evaluate cluster (Topic) consistency across years? 
+1.1 How to match corresponding clusters across years?

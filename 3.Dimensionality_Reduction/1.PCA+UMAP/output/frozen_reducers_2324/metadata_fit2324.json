@@ -1,0 +1,16 @@
+{
+  "input_jsonl": "/Users/ilseoplee/Capstone/capstone/3.Dimensionality_Reduction/1.PCA+UMAP/../../0.Data/1.Interim/1.2_L2_Demean_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl",
+  "n_samples": 78101,
+  "pca_n": 256,
+  "umap_n": 30,
+  "n_neighbors": 30,
+  "min_dist": 0.05,
+  "metric": "cosine",
+  "random_state": 42,
+  "files": {
+    "pca_model": "/Users/ilseoplee/Capstone/capstone/3.Dimensionality_Reduction/1.PCA+UMAP/../../3.Dimensionality_Reduction/1.PCA+UMAP/output/frozen_reducers_2324/pca256_fit2324.joblib",
+    "umap_model": "/Users/ilseoplee/Capstone/capstone/3.Dimensionality_Reduction/1.PCA+UMAP/../../3.Dimensionality_Reduction/1.PCA+UMAP/output/frozen_reducers_2324/umap30_from_pca256_fit2324.joblib",
+    "embeddings_pca": "/Users/ilseoplee/Capstone/capstone/3.Dimensionality_Reduction/1.PCA+UMAP/../../3.Dimensionality_Reduction/1.PCA+UMAP/output/frozen_reducers_2324/embeddings_2324_pca256.npy",
+    "embeddings_umap": "/Users/ilseoplee/Capstone/capstone/3.Dimensionality_Reduction/1.PCA+UMAP/../../3.Dimensionality_Reduction/1.PCA+UMAP/output/frozen_reducers_2324/embeddings_2324_pca256_umap30.npy"
+  }
+}
