@@ -95,9 +95,11 @@ The core pipeline for earnings transcripts is organized by folder as follows:
      - The GLOSH deep-dive HTML outputs from `2.Impurgite_Cluster_GLOSH.ipynb` are styled to match this UI, but are **separate standalone HTML visualizations** (they are not rendered inside the Dash app).
 
 -------
-**Files Over 99MB**
+**Files Over 99MB** 
 
-0.Data/0.Raw/snp500_transcripts.csv
+!Note! To run the code, manually download `0.Data/0.Raw/snp500_transcripts23to25.csv` to your environment before execution
+
+0.Data/0.Raw/snp500_transcripts23to25.csv
 0.Data/1.Interim/1.1_Vectorization_Feb24/*.jsonl
 0.Data/1.Interim/1.2_L2_Demean_Feb24/*.jsonl
 0.Data/2.Processed/1.1_Vectorization_Feb24/*.jsonl
@@ -107,13 +109,13 @@ The core pipeline for earnings transcripts is organized by folder as follows:
 4.Clustering/1.GMM/output_test/gmm_soft_probabilities_FROZEN2324_K100.csv
 
 -------
-File Tree as of Mar15 (Full Version)
+File Tree as of Mar16 (Full Version including grid search)
 
 ```
 capstone/
 ├─ 0.Data/
 │  ├─ 0.Raw/
-│  │  ├─ snp500_transcripts.csv
+│  │  ├─ snp500_transcripts23to25.csv
 │  │  └─ Universe.xlsx
 │  ├─ 1.Interim/
 │  │  ├─ Sample_IT_Feb24/
@@ -122,12 +124,12 @@ capstone/
 │  ├─ 2.Processed/
 │  │  ├─ 1.1_Vectorization_Feb24/
 │  │  │  ├─ sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
-│  │  │  ├─ sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
+│  │  │  └─ sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
 │  │  └─ 1.2_L2_Demean_Feb24/
 │  │     ├─ sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
 │  │     └─ sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
 ├─ 1.Data_Preprocessing/
-│  └─ pre_processing_tech_v2.py !!!!!!! ERROR !!!!!!!!
+│  └─ pre_processing_tech_v2.py
 ├─ 2.Vectorization/
 │  ├─ 0.Qwen3_text_embedding/
 │  │  └─ embedding_generator_transcript_Jan26.py
@@ -178,6 +180,14 @@ capstone/
 │  │  └─ 2.GMM_test.ipynb
 │  └─ 2.Evaluation_Postprocessing/
 │     ├─ output/
+│     │  ├─ drift_test/
+│     │  │  ├─ category_share_delta_K100.csv
+│     │  │  ├─ company_drift_K100.csv
+│     │  │  ├─ loglik_points_2025_K100.csv
+│     │  │  ├─ loglik_points_2324_K100.csv
+│     │  │  ├─ loglik_summary_K100.csv
+│     │  │  ├─ topic_centroid_shift_K100.csv
+│     │  │  └─ topic_share_delta_K100.csv
 │     │  ├─ manual_glosh_results/
 │     │  │  ├─ manual_cluster_12_glosh.html
 │     │  │  ├─ manual_cluster_2_glosh.html
@@ -195,9 +205,9 @@ capstone/
 │     │     ├─ novel_cluster_keywords_K15.csv
 │     │     ├─ novelty_glosh_results_all.csv
 │     │     └─ novelty_overview.html
-│     ├─ 1.Temporal_Cluster_Drift.ipynb
+│     ├─ 0.Entropy_evaluation.ipynb
+│     ├─ 1.drift_testing.ipynb
 │     ├─ 2.Impure_Cluster_GLOSH.ipynb
-│     ├─ evaluation.ipynb
 │     └─ memo.txt
 ├─ 5.Visualization/
 │  ├─ output/
@@ -207,5 +217,6 @@ capstone/
 ├─ .Rhistory
 ├─ Readme.md
 └─ requirements.txt
+
 
 ```
