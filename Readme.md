@@ -92,38 +92,42 @@ The core pipeline for earnings transcripts is organized by folder as follows:
 7. **Transcript/5.Visualization**  
    - `earning_dashboard.py`: Dash app that loads the ***GMM outputs*** and 2D UMAP embeddings (train 23–24).  
      - Provides an interactive UI to explore clusters, search by text/company, and inspect representative sentences based on the **GMM model only**.  
-     - The GLOSH deep-dive HTML outputs from `2.Impure_Cluster_GLOSH.ipynb` are styled to match this UI, but are **separate standalone HTML visualizations** (they are not rendered inside the Dash app).
+     - The GLOSH deep-dive HTML outputs from `2.Impurgite_Cluster_GLOSH.ipynb` are styled to match this UI, but are **separate standalone HTML visualizations** (they are not rendered inside the Dash app).
 
 -------
 **Files Over 99MB**
+
+0.Data/0.Raw/snp500_transcripts.csv
 0.Data/1.Interim/1.1_Vectorization_Feb24/*.jsonl
 0.Data/1.Interim/1.2_L2_Demean_Feb24/*.jsonl
+0.Data/2.Processed/1.1_Vectorization_Feb24/*.jsonl
+0.Data/2.Processed/1.2_L2_Demean_Feb24/*.jsonl
 3.Dimensionality_Reduction/**/output/**/*.joblib
-4.Clustering/1.GMM/output/gmm_soft_probabilities_K100.csv
-4.Clustering/1.GMM/output/gmm_soft_probabilities_FROZEN2324_K100.csv
+4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K100.csv
+4.Clustering/1.GMM/output_test/gmm_soft_probabilities_FROZEN2324_K100.csv
 
 -------
-File Tree as of Mar06
+File Tree as of Mar15 (Full Version)
 
 ```
 capstone/
-├─ .vscode/
-│  └─ settings.json
 ├─ 0.Data/
 │  ├─ 0.Raw/
+│  │  ├─ snp500_transcripts.csv
+│  │  └─ Universe.xlsx
+│  ├─ 1.Interim/
 │  │  ├─ Sample_IT_Feb24/
 │  │  │  ├─ sentence_split_test_25.csv
 │  │  │  └─ sentence_split_train_23_24.csv
-│  ├─ 1.Interim/
+│  ├─ 2.Processed/
 │  │  ├─ 1.1_Vectorization_Feb24/
 │  │  │  ├─ sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
 │  │  │  ├─ sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
-│  │  │  └─ sentence_split_train_23_24_vectorization_20260306_Qwen3_1024_InstrAware.jsonl
-│  │  ├─ 1.2_L2_Demean_Feb24/
-│  │  │  ├─ sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
-│  │  │  └─ sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
+│  │  └─ 1.2_L2_Demean_Feb24/
+│  │     ├─ sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
+│  │     └─ sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
 ├─ 1.Data_Preprocessing/
-│  └─ pre_processing_tech_v2.py !!!File Path update required!!!
+│  └─ pre_processing_tech_v2.py !!!!!!! ERROR !!!!!!!!
 ├─ 2.Vectorization/
 │  ├─ 0.Qwen3_text_embedding/
 │  │  └─ embedding_generator_transcript_Jan26.py
@@ -133,7 +137,7 @@ capstone/
 │     └─ vector_preprocessing.ipynb
 ├─ 3.Dimensionality_Reduction/
 │  ├─ 0.Setup/
-│  │  └─ Dim_red_grid_search.ipynb !!!File Path update required!!!
+│  │  └─ Dim_red_grid_search.ipynb
 │  └─ 1.PCA+UMAP/
 │     ├─ output/
 │     │  └─ frozen_reducers_2324/
@@ -156,10 +160,15 @@ capstone/
 │  │  ├─ 1.Parameter_Finder.ipynb
 │  │  └─ 2.Bootstrapping.ipynb
 │  ├─ 1.GMM/
-│  │  ├─ output/
+│  │  ├─ output_test/
+│  │  │  ├─ embedding_2d_FROZEN2324_K100.npy
+│  │  │  ├─ gmm_soft_probabilities_FROZEN2324_K100.csv
+│  │  │  ├─ topic_keywords_FROZEN2324_K100.csv
+│  │  │  ├─ topic_representatives_FROZEN2324_K100.csv
+│  │  │  └─ topic_summary_FROZEN2324_K100.csv
+│  │  ├─ output_train/
 │  │  │  ├─ embedding_2d_K100.npy
 │  │  │  ├─ gmm_model_2324_K100.joblib
-│  │  │  ├─ gmm_soft_probabilities_FROZEN2324_K100.csv
 │  │  │  ├─ gmm_soft_probabilities_K100.csv
 │  │  │  ├─ scaler_2324_K100.joblib
 │  │  │  ├─ topic_keywords_K100.csv
@@ -195,6 +204,7 @@ capstone/
 │  │  └─ gmm_clusters_K100.html
 │  └─ earning_dashboard.ipynb
 ├─ .gitignore
+├─ .Rhistory
 ├─ Readme.md
 └─ requirements.txt
 

@@ -35,8 +35,8 @@ TARGET_DIM = 1024            # Embedding dimension
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.join(SCRIPT_DIR, "..", "..")
 
-INPUT_CSV = os.path.join(PROJECT_ROOT, "0.Data", "0.Raw", "Sample_IT_Feb24", "sentence_split_train_23_24.csv") # Update this path to the actual CSV file
-OUTPUT_FOLDER = os.path.join(PROJECT_ROOT, "0.Data", "1.Interim", "1.1_Vectorization_Feb24")
+INPUT_CSV = os.path.join(PROJECT_ROOT, "0.Data", "1.Interim", "Sample_IT_Feb24", "sentence_split_train_23_24.csv") # Update this path to the actual CSV file
+OUTPUT_FOLDER = os.path.join(PROJECT_ROOT, "0.Data", "2.Processed", "1.1_Vectorization_Feb24")
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 TEXT_COLUMN = "componenttext"  # Column to vectorize
@@ -87,7 +87,7 @@ def process_transcript_csv(file_path):
     # ============================================
     if TEST_MODE:
         df = df.head(TEST_ROWS)
-        print(f"⚠️  TEST MODE: Processing only first {TEST_ROWS} rows")
+        print(f"TEST MODE: Processing only first {TEST_ROWS} rows")
     
     total_rows = len(df)
     
@@ -168,7 +168,7 @@ if __name__ == "__main__":
     print("\n" + "="*70)
     print("EARNINGS CALL TRANSCRIPT EMBEDDING GENERATOR")
     if TEST_MODE:
-        print(f"⚠️  TEST MODE: Processing only {TEST_ROWS} rows")
+        print(f"TEST MODE: Processing only {TEST_ROWS} rows")
     print("="*70)
     print(f"Model: Qwen3-Embedding-0.6B")
     print(f"Dimension: {TARGET_DIM}")

@@ -1,5 +1,3 @@
-## File path update required
-
 import pandas as pd
 import os
 import re
@@ -171,21 +169,31 @@ def split_long_sentence(text, threshold):
     return [text]
 
 # =================================================================
+# PATHS (relative to capstone repo root)
+# =================================================================
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(_SCRIPT_DIR)  # capstone root
+RAW_DIR = os.path.join(BASE_DIR, "0.Data", "0.Raw")
+OUTPUT_DIR = os.path.join(BASE_DIR, "0.Data", "1.Interim", "Sample_IT_Feb24")
+
+# =================================================================
 # MAIN PROCESSING ENGINE
 # =================================================================
 
 def process_transcripts():
-    # PATHS
-    raw_path = 'raw_data/snp500_transcripts.csv'
-    universe_path = 'raw_data/Universe.xlsx'
+    # INPUT PATHS
+    raw_path = os.path.join(RAW_DIR, "snp500_transcripts23to25.csv")
+    universe_path = os.path.join(RAW_DIR, "Universe.xlsx")
     
     # CONFIGURATION: Switch sector here
-    TARGET_SECTOR = 'Information Technology' #<------ UPDATE FOR EXPERIMENT
+    TARGET_SECTOR = "Information Technology"  # <------ UPDATE FOR EXPERIMENT
 
     if not os.path.exists(raw_path):
         print(f"[ERROR] {raw_path} not found."); return
     if not os.path.exists(universe_path):
         print(f"[ERROR] {universe_path} not found."); return
+
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     # 1. LOAD DATA
     print("--- Loading Datasets ---")
@@ -226,18 +234,7 @@ def process_transcripts():
     df_filtered['year'] = df_filtered['mostimportantdateutc'].dt.year
     df_filtered = df_filtered[(df_filtered['year'] >= 2023) & (df_filtered['year'] <= 2025)].copy()
 
-    # Create output directory
-    os.makedirs('output', exist_ok=True)
-
-    # 5. CHUNK LEVEL OUTPUT (No sentence splitting)
-    print("--- Saving Chunk-Level Files ---")
-    df_train_ns = df_filtered[df_filtered['year'].isin([2023, 2024])]
-    df_test_ns = df_filtered[df_filtered['year'] == 2025]
-    
-    df_train_ns.to_csv('output/no_sentence_split_train_23_24.csv', index=False)
-    df_test_ns.to_csv('output/no_sentence_split_test_25.csv', index=False)
-
-    # 6. SENTENCE TOKENIZATION
+    # 5. SENTENCE TOKENIZATION
     print("--- Tokenizing Sentences ---")
     sentence_data = []
     records = df_filtered.to_dict('records')
@@ -292,10 +289,11 @@ def process_transcripts():
     df_train_s = df_final_sent[df_final_sent['year'].isin([2023, 2024])]
     df_test_s = df_final_sent[df_final_sent['year'] == 2025]
     
-    df_train_s.to_csv('output/sentence_split_train_23_24.csv', index=False)
-    df_test_s.to_csv('output/sentence_split_test_25.csv', index=False)
+    df_train_s.to_csv(os.path.join(OUTPUT_DIR, 'sentence_split_train_23_24.csv'), index=False)
+    df_test_s.to_csv(os.path.join(OUTPUT_DIR, 'sentence_split_test_25.csv'), index=False)
 
     print(f"\n--- Process Summary ---")
+    print(f"Output dir: {OUTPUT_DIR}")
     print(f"Total Unique Companies: {df_filtered['companyname'].nunique()}")
     print(f"Sector Filter Applied: {TARGET_SECTOR}")
     print(f"Rows Saved: {len(df_final_sent)} (Sentence-level)")
