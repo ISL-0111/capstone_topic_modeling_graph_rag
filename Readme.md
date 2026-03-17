@@ -220,3 +220,100 @@ capstone/
 
 
 ```
+
+------
+
+**Summary**
+(1) Data Preprocessing: IT industry only (CEO / management Q&A)
+(2) Vectorization: 1024‑dim embeddings (Qwen3 0.6B)
+(3) Vector Preprocessing: Demeaning + L2 normalization
+(4) Dimensionality Reduction: PCA 256 → UMAP 30
+(5) Clustering: GMM (K=100, covariance_type = tied)
+    - Quantitative Evaluation: Entropy, BIC, ARI (new)
+(6) Post‑Processing & Evaluation:
+    - Temporal Cluster Drift (new)
+    - Hierarchical Subtopics (new)
+      - Method 1. Manual + HDBSCAN GLOSH: manually select candidate topics, then run HDBSCAN+GLOSH for in‑depth analysis (GMM‑related).
+      - Method 2. Novelty + HDBSCAN GLOSH: automatically detect novel patterns (2025 vs 23–24), then apply HDBSCAN+GLOSH (GMM‑independent).
+        - 2025 novelty is measured as the distance from 23–24 in frozen UMAP space; larger distance ⇒ more “novel” pattern.
+(7) Visualization: Qualitative evaluation via interactive dashboards and HTML reports.
+
+## End‑to‑End Pipeline
+
+The core pipeline for earnings call transcripts is organized as follows:
+
+1. **1.Data_Preprocessing/**  
+   - **Purpose**: Filter to IT sector and relevant speakers (e.g. CEO, management), and produce clean, sentence‑level data with metadata.
+   - **Input**: Raw transcripts (`0.Data/0.Raw/snp500_transcripts23to25.csv`, `Universe.xlsx`).
+   - **Output**: Sentence‑split, cleaned transcripts for 23–24 (train) and 2025 (test).
+
+2. **2.Vectorization/**  
+   - **Purpose**: Convert each sentence into a 1024‑dimensional embedding with Qwen3 (0.6B).
+   - **Input**: Cleaned sentence‑level transcripts.
+   - **Output**: JSONL files with 1024‑dim embeddings  
+     (e.g., `sentence_split_train_23_24_vectorization_..._1024.jsonl`, `..._test_25_..._1024.jsonl`).
+
+3. **2.Vector_Preprocessing(Demean, L2)/**  
+   - **Purpose**: Make embeddings comparable across years via demeaning + L2 normalization.
+   - **Input**: 1024‑dim embeddings (23–24, 2025).
+   - **Output**:  
+     - Train mean vector (23–24).  
+     - Demeaned + L2‑normalized embeddings for 23–24 and 2025 (using the 23–24 train mean).
+
+4. **3.Dimensionality_Reduction/1.PCA+UMAP/**  
+   - **Purpose**: Reduce 1024D embeddings to a 30D space suitable for clustering and visualization.
+   - **Input**: 1024D (demean + L2) embeddings for 23–24 train.
+   - **Output**:  
+     - Frozen PCA(1024→256) and UMAP(256→30) reducers (fit on 23–24 only).  
+     - 30D embeddings:  
+       - `embeddings_2324_pca256_umap30.npy` (23–24 train)  
+       - `embeddings_2025_pca256_umap30_FROZEN2324.npy` (2025 projected into the same space).
+
+5. **4.Clustering/0.Setup/** – *GMM Model Selection*  
+   - `1.Parameter_Finder.ipynb`  
+     - Grid search over **K** and **covariance_type** on 30D train embeddings.  
+     - K candidates (limited by compute): `K_VALUES = [10, 20, ..., 100]`  
+       Covariance types: `['tied', 'diag', 'spherical']` (excluding `full`).  
+     - Evaluate **BIC** and **entropy**, combine into a single score:  
+       - BIC (40%): penalizes too many clusters / overly complex covariance.  
+       - Entropy (60%): rewards sharper topic boundaries (clear separation).  
+     - Output: `gmm_grid_search_results.csv`.
+   - `2.Bootstrapping.ipynb`  
+     - Bootstrap stability test on the top candidate models (e.g. top 3 by BIC+entropy).  
+     - Compute mean / std **ARI (Adjusted Rand Index)** to assess robustness across resamples.  
+       - ARI ≈ 1.0 ⇒ nearly identical clusterings.  
+     - Output: `bootstrap_results.csv`, `final_recommendation.txt` (chosen K and covariance_type).
+
+6. **4.Clustering/1.GMM/** – *Train on 23–24, Freeze for 2025*  
+   - `1.GMM_train.ipynb`  
+     - Input: 23–24 frozen 30D embeddings, `final_recommendation.txt`.  
+     - Train final GMM (K=100, cov=tied) + scaler on 23–24 only.  
+     - Output:  
+       - `scaler_2324_K{K}.joblib`, `gmm_model_2324_K{K}.joblib`  
+       - `gmm_soft_probabilities_K{K}.csv` (23–24: soft probs, hard labels, entropy, etc.)  
+       - `embedding_2d_K{K}.npy` (2D UMAP for dashboard)  
+       - `topic_representatives_K{K}.csv`, `topic_keywords_K{K}.csv`, `topic_summary_K{K}.csv`.
+   - `2.GMM_test.ipynb`  
+     - Input: 2025 frozen 30D embeddings + frozen 23–24 scaler/GMM.  
+     - Transform 2025 with the 23–24 scaler, predict soft probabilities & labels via frozen GMM.  
+     - Output: `gmm_soft_probabilities_FROZEN2324_K{K}.csv` (2025, scored in 23–24 topic space).
+
+7. **4.Clustering/2.Evaluation_Postprocessing/**  
+   - `0.Entropy_evaluation.ipynb`  
+     - Analyze per‑topic entropy, max probability, topic size distribution, and identify **high‑entropy (impure) topics**.  
+   - `1.drift_testing.ipynb`  
+     - Join 23–24 and 2025 GMM outputs (soft shares).  
+     - Measure **topic distribution drift** over time (JS distance, KL, TV, etc.)  
+       at global and company level (topics that grow/shrink from 23–24 to 2025).  
+   - `2.Impure_Cluster_GLOSH.ipynb`  
+     - For high‑entropy and/or high‑drift topics, run **HDBSCAN + GLOSH** on the joint 30D space (23–24 + 2025).  
+     - Output: per‑topic HTML reports showing hierarchical subclusters and high‑GLOSH outliers (= emerging or anomalous patterns).
+
+8. **5.Visualization/**  
+   - `earning_dashboard.py` / `earning_dashboard.ipynb`  
+     - Dash app that loads **GMM outputs + 2D UMAP** for 23–24.  
+     - Features:  
+       - Interactive 2D cluster plot (color by topic).  
+       - Keyword/company search with highlighted points.  
+       - Cluster‑level panel: topic size, keywords, representative sentences, sample documents.  
+     - GLOSH HTML reports (from `2.Impure_Cluster_GLOSH.ipynb`) are styled to match the dashboard but are **standalone HTML pages** (not embedded inside Dash).
