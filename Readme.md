@@ -229,7 +229,7 @@ capstone/
 (3) Vector Preprocessing: Demeaning + L2 normalization
 (4) Dimensionality Reduction: PCA 256 → UMAP 30
 (5) Clustering: GMM (K=100, covariance_type = tied)
-    - Quantitative Evaluation: Entropy, BIC, ARI (new)
+    - Quantitative Evaluation: Entropy, BIC
 (6) Post‑Processing & Evaluation:
     - Temporal Cluster Drift (new)
     - Hierarchical Subtopics (new)
