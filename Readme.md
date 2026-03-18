@@ -99,14 +99,18 @@ The core pipeline for earnings transcripts is organized by folder as follows:
 
 !Note! To run the code, manually download `0.Data/0.Raw/snp500_transcripts23to25.csv` to your environment before execution
 
+Large data files
 0.Data/0.Raw/snp500_transcripts23to25.csv
-0.Data/1.Interim/1.1_Vectorization_Feb24/*.jsonl
-0.Data/1.Interim/1.2_L2_Demean_Feb24/*.jsonl
 0.Data/2.Processed/1.1_Vectorization_Feb24/*.jsonl
 0.Data/2.Processed/1.2_L2_Demean_Feb24/*.jsonl
+
+Large model files
 3.Dimensionality_Reduction/**/output/**/*.joblib
+
+Large CSV output files
 4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K100.csv
 4.Clustering/1.GMM/output_test/gmm_soft_probabilities_FROZEN2324_K100.csv
+
 
 -------
 File Tree as of Mar16 (Full Version including grid search)
