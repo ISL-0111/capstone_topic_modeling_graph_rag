@@ -9,20 +9,20 @@
   - 2023-2024: Training Set (78,303 sentences)
   - 2025: Test Set (44,512 sentences)
 >
-- **Pipeline**
-(1) Data Processing: IT industry (CEO Q&A)
-(2) Vectorization: 1024 dimensional embeddings (Qwen3 0.6B) + Demeaning + L2 normalization
-(3) Dimensionality Reduction: PCA 256 to UMAP 30
-(4) Clustering: GMM
-(5) Evaluation & Post_Processing: Entropy, Topic Drift, Novel topics Detection
-(6) Visualization: Dashboard
+- **Pipeline** <br/>
+(1) Data Processing: IT industry (CEO Q&A)<br/>
+(2) Vectorization: 1024 dimensional embeddings (Qwen3 0.6B) + Demeaning + L2 normalization<br/>
+(3) Dimensionality Reduction: PCA 256 to UMAP 30<br/>
+(4) Clustering: GMM<br/>
+(5) Evaluation & Post_Processing: Entropy, Topic Drift, Novel topics Detection<br/>
+(6) Visualization: Dashboard<br/>
 
 -----
 #### Setup
 
 1. **Clone repo**
 ```bash
-git pull xxxx
+git clone --single-branch -b Topic_Clustering_0319 https://github.com/danishmaknojia/capstone.git
 ```
 
 2. **Intall Python Dependencies**
