@@ -85,7 +85,7 @@ GMM(Gaussian Mixture Modeling:)
 - Grid search over(K=[10,..,100], Covariance types=['tied','diag','spherical']), measuring entropy and BIC
 - Stability test on the top candidate models measuring ARI(Adjusted Rand Index)
 - Execute GMM clustering
-- To save time, skip the `Parameter Finder`, `Bootstrapping`, and run `GMM` with the preset parameter.
+- To save time, skip the `Parameter Finder`, `Bootstrapping`, and run `GMM` with the preset parameter.<br/>
 *Note: Selected presets = K(100), Covariance types(tied)*
 
 
