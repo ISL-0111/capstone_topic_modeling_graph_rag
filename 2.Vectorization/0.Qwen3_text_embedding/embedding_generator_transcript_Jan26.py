@@ -1,3 +1,8 @@
+'''
+Purpose: Convert each sentence into a 1024-dimensional embedding with Qwen3 (0.6B)
+Input: Raw transcripts (0.Data/1.Interim/Sample_IT_Feb24/sentence_split_train_23_24.csv, sentence_split_test_2025.csv)
+Output: Sentence-split, cleaned transcripts for 23-24 (train) and 2025 (test). (0.Data/2.Processed/1.1_Vectorization_Feb24/*.jsonl)
+'''
 import os
 import glob
 import re
@@ -44,7 +49,7 @@ TEXT_COLUMN = "componenttext"  # Column to vectorize
 # --- Load Model ---
 print("Loading Qwen3-Embedding-0.6B model...")
 model = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B", truncate_dim=TARGET_DIM)
-print("✓ Model loaded successfully")
+print("Model loaded successfully")
 
 # --- Instruction Text (for Earnings Call Transcripts) ---
 instruction_text = (
@@ -64,7 +69,8 @@ def process_transcript_csv(file_path):
     file_base_name = os.path.splitext(file_name)[0]
     
     # --- Dynamic output filename with date ---
-    today = datetime.now().strftime("%Y%m%d")  # Format: YYYYMMDD (e.g., 20260126)
+    # today = datetime.now().strftime("%Y%m%d")  # Format: YYYYMMDD (e.g., 20260126)
+    today = "20260224"  # Hard-coded the file creation date to 20260224.
     instr_tag = "InstrAware" if USE_INSTRUCTION else "Standard"
     test_tag = f"_TEST{TEST_ROWS}" if TEST_MODE else ""
     

@@ -1,3 +1,14 @@
+'''
+Purpose: Filtered to Information Technology sector, applied speaker(CEO, Q&A) to create sentence-level tokenized datasets for 2023-2024 (train) and 2025 (test).
+
+Input: 0.Data/0.Raw/snp500_transcripts23to25.csv
+       0.Data/0.Raw/Universe.xlsx
+       
+Output: 0.Data/1.Interim/Sample_IT_Feb24/sentence_split_train_23_24.csv
+        0.Data/1.Interim/Sample_IT_Feb24/sentence_split_test_25.csv
+'''
+
+
 import pandas as pd
 import os
 import re
