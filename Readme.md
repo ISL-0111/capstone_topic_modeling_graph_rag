@@ -68,7 +68,7 @@ Parameter Finder:
 Dimensionality Reduction: 
   **/3.Dimensionality_Reduction/1.PCA+UMAP/Dimensionality_reduction.ipynb
 ```
-- Optimize parameters and execute dimensionality reduction for the initial 1024D embeddings
+- Select parameters and execute dimensionality reduction for the initial 1024D embeddings
 - To save time, skip the `Parameter Finder` and run `Dimensionality Reduction` with the preset parameter.
 *Note: Selected presets = PCA(256), UMAP(30), N_NEIGHBORS(30), MIN_DIST(0.05)*
 
@@ -85,7 +85,9 @@ GMM(Gaussian Mixture Modeling:)
 - Grid search over(K=[10,..,100], Covariance types=['tied','diag','spherical']), measuring entropy and BIC
 - Stability test on the top candidate models measuring ARI(Adjusted Rand Index)
 - Execute GMM clustering
+- To save time, skip the `Parameter Finder`, `Bootstrapping`, and run `GMM` with the preset parameter.
 *Note: Selected presets = K(100), Covariance types(tied)*
+
 
 5. **Evaluation & Postprocessing**
 ```bash
