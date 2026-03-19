@@ -4,9 +4,9 @@
 #### About/Overview
 - **Objective**: To automatically discover granular discussion topics from earning calls in 2023-2024 and identifies emerging novel topics in 2025 through NLP analysis.
 >
-- **Data**: 2023-2025 earning call transcripts
+- **Data**: IT-sector earning call transcripts from 2023 to 2025 (30 Companies)
 
-  - 2023-2024: Train Set (78,303 sentences)
+  - 2023-2024: Training Set (78,303 sentences)
   - 2025: Test Set (44,512 sentences)
 >
 - **Pipeline**
