@@ -85,7 +85,7 @@ GMM(Gaussian Mixture Modeling:)
 - Grid search over(K=[10,..,100], Covariance types=['tied','diag','spherical']), measuring entropy and BIC
 - Stability test on the top candidate models measuring ARI(Adjusted Rand Index)
 - Execute GMM clustering
-- To save time, skip the `Parameter Finder`, `Bootstrapping`, and run `GMM` with the preset parameter.<br/>
+- To save time, skip the `Parameter Finder`, `Bootstrapping`, and run `GMM` with the preset parameter.
 *Note: Selected presets = K(100), Covariance types(tied)*
 
 
@@ -139,65 +139,6 @@ In-depth HDBSCAN:
   `novelty_overview.html`: discovered novel clusters
 
 ```
-
-- 
-
-## End-to-end Pipeline
-
-4. **Transcript/4.0.Clustering/0.0.Setup** – *GMM Model Parameter Search*  
-   - `1.Parameter_Finder.ipynb`: grid search over *K* and *covariance type* on the 30D train embeddings. 
-     - Due to the limited computing power, Use K_VALUES = list(range(10, 101, 10))  #Test # [10, 20, 30, ..., 100] COVARIANCE_TYPES = ['tied', 'diag', 'spherical'] # excluding 'full'
-     - Evaluate **BIC + entropy**, build a combined score, and save `gmm_grid_search_results.csv`.
-     - BIC is to Penalizes excessive clusters (K) and overly complex covariance structures.(Finding the simple, but strong model)
-     - Entropy is Measures the sharpness of cluster/topic boundaries. (Finding clear separation)
-     - Evaluatinon Score = BIC(40%) + Entropy(60%) -> more weight on finding granular topics 
-   - `2.Bootstrapping.ipynb`: bootstrap stability test on top candidate models. (top 3 due to the limited computing power)  
-     - Compute **mean ARI(Adjusted Rand Index) / std ARI** and combine with BIC/entropy to select the final GMM.
-     - ARI measures the similarity between clustering results to check robustness (interpretation: 1.0 is perfect match)
-     - Save `bootstrap_results.csv` and `final_recommendation.txt`.
-
-5. **Transcript/4.0.Clustering/1.0.GMM** – *GMM Training(23-24) & Test Inference(25)*  
-   - `1.GMM_train.ipynb`:  
-     - Load 23–24 frozen 30D embeddings, train final GMM with parameters from `final_recommendation.txt`.  
-     - Save artifacts: scaler, GMM model, `gmm_soft_probabilities_K{K}.csv`, 2D UMAP for dashboard, topic reps/keywords.  
-   - `2.GMM_test.ipynb`:  
-     - Load 2025 30D frozen embeddings and the frozen 23–24 GMM model.  
-     - Predict soft probabilities and labels for 2025, save  
-       `gmm_soft_probabilities_FROZEN2324_K{K}.csv`.
-
-6. **Transcript/4.0.Clustering/1.1.Evaluation & Evaluation_Postprocessing**  
-   - `evaluation.ipynb`:  
-     - Detailed evaluation of the final GMM on 23–24 train (entropy, max_probability, topic size, optional AIC/BIC, 2D plots).  
-   - `1.Temporal_Cluster_Drift.ipynb`:  
-     - Combine **23–24 train** and **2025 frozen** outputs.  
-     - Compare **topic mixture per year/period** (share_train vs share_test) to detect topics that grow/shrink over time.  
-   - `2.Impure_Cluster_GLOSH.ipynb`  (**In-depth Clustering Visualization**):  
-     - For topics with strong drift and/or high entropy, run **HDBSCAN + GLOSH** in the frozen 30D space (joint 23–24 + 2025).  
-     - Identify dense subclusters (emerging topic candidates) and high-GLOSH outliers, and export **per-topic HTML files** for hierarchical-clustering deep dives.
-
-7. **Transcript/5.Visualization**  
-   - `earning_dashboard.py`: Dash app that loads the ***GMM outputs*** and 2D UMAP embeddings (train 23–24).  
-     - Provides an interactive UI to explore clusters, search by text/company, and inspect representative sentences based on the **GMM model only**.  
-     - The GLOSH deep-dive HTML outputs from `2.Impurgite_Cluster_GLOSH.ipynb` are styled to match this UI, but are **separate standalone HTML visualizations** (they are not rendered inside the Dash app).
-
--------
-**Files Over 99MB** 
-
-!Note! To run the code, manually download `0.Data/0.Raw/snp500_transcripts23to25.csv` to your environment before execution
-
-Large data files
-0.Data/0.Raw/snp500_transcripts23to25.csv
-0.Data/2.Processed/1.1_Vectorization_Feb24/*.jsonl
-0.Data/2.Processed/1.2_L2_Demean_Feb24/*.jsonl
-
-Large model files
-3.Dimensionality_Reduction/**/output/**/*.joblib
-
-Large CSV output files
-4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K100.csv
-4.Clustering/1.GMM/output_test/gmm_soft_probabilities_FROZEN2324_K100.csv
-
-
 -------
 
 ```
