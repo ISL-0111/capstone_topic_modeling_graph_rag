@@ -1,13 +1,20 @@
 ### Topic Modeling and Novelty Detection (IT Earning Call Transcripts case)
 -----
+***❗️This Repo includes all outputs, except for large files that must be downloaded manually.***
+
+
+**Updates (as of Mar 23, 2026**
+⚠️1. Vectorization: Removed repeated sentences +Sentence-level embedding
+⚠️2. Selected new parameters (`PCA = 512 + UMAP = 50, K=150, Covariance_Type= Tied`)
+⚠️3. Added `unique_id` to track each data point
 
 #### About/Overview
 - **Objective**: To automatically discover granular discussion topics from earning calls in 2023-2024 and identifies emerging novel topics in 2025 through NLP analysis.
 >
 - **Data**: IT-sector earning call transcripts from 2023 to 2025 (30 Companies)
 
-  - 2023-2024: Training Set (78,303 sentences)
-  - 2025: Test Set (44,512 sentences)
+  - 2023-2024: Training Set (*63,495 sentences*)
+  - 2025: Test Set (*37,955 sentences*)
 >
 - **Pipeline** <br/>
 (1) Data Processing: IT industry (CEO Q&A)<br/>
@@ -22,7 +29,7 @@
 
 1. **Clone repo**
 ```bash
-git clone --single-branch -b Topic_Clustering_0319 https://github.com/danishmaknojia/capstone.git
+git clone --single-branch -b Topic_Clustering_Internal_0318 https://github.com/danishmaknojia/capstone.git
 ```
 
 2. **Intall Python Dependencies**
@@ -32,19 +39,23 @@ pip install -r requirements.txt
 
 3. **Download Raw Data**
 ```
-1) Transcript
-https://duke.box.com/s/2u4omfk5vd6p5z9oykbvrahh1jsgl1c8
-2) GICS code
-https://duke.box.com/s/dljwj8tbv4u561lej9ru9q7fro7xq1pn
+Files Over 99MB
 
-Save to: **/0.Data/0.Raw
+https://duke.box.com/s/5otjl6vbo9zao5leky9fww57wyvkp4gq
+
+0.Data/0.Raw/snp500_transcripts23to25.csv
+0.Data/2.Processed/1.1_Vectorization_Feb24/sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
+0.Data/2.Processed/1.1_Vectorization_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
+0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
+0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
+4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K150.csv
 ```
 ----
 #### Usage
 
 1. **Data Preprocessing**
 ```bash
-**/1.Data_Preprocessing/pre_processing_tech_v2.py
+**/1.Data_Preprocessing/pre_processing_tech_v3.py
 ```
 - Filter raw transcripts for the IT industry and CEO Q&A segments.
 - Clean and tokenize transcripts at the ` sentence level`.
@@ -116,21 +127,21 @@ In-depth HDBSCAN:
 **GMM**
 ```bash
 **/4.Clustering/1.GMM/output_train/
-  `topic_representatives_K100.csv`: Top-3 sentences per topic by max probability
-  `topic_keywords_K100.csv`: TF-IDF keywords per topic
-  `topic_summary_K100.csv`: Per-topic doc count, avg entropy, avg max prob
-  `gmm_soft_probabilities_K100.csv`: Per-sentence soft probs + hard label, entropy, text
+  `topic_representatives_K150.csv`: Top-3 sentences per topic by max probability
+  `topic_keywords_K150.csv`: TF-IDF keywords per topic
+  `topic_summary_K150.csv`: Per-topic doc count, avg entropy, avg max prob
+  `gmm_soft_probabilities_K150.csv`: Per-sentence soft probs + hard label, entropy, text
 ```
 **Evaluation & Postprocessing**
 ```bash
 **/4.Clustering/2.Evaluation_Postprocessing/output/entropy_evaluation/cluster_entropy_stats_K100_tied.csv: Cluster quality evalatuon table(Per-topic n_docs, entropy)
 
 **/4.Clustering/2.Evaluation_Postprocessing/output/drift_test/
-  `drift_summary_K100.csv`: Overall topic drift significance summary
-  `topic_share_delta_K100.csv`: Topic-level share change table
-  `loglik_summary_K100.csv`: Frozen-model fit shift summary
-  `topic_centroid_shift_K100.csv`: Topic-level centroid movement summary
-  `company_drift_K100.csv`: Company-level drift summary
+  `drift_summary_K150.csv`: Overall topic drift significance summary
+  `topic_share_delta_K150.csv`: Topic-level share change table
+  `loglik_summary_K150.csv`: Frozen-model fit shift summary
+  `topic_centroid_shift_K150.csv`: Topic-level centroid movement summary
+  `company_drift_K150.csv`: Company-level drift summary
 
 **/4.Clustering/2.Evaluation_Postprocessing/output/novelty_glosh/
   `novelty_glosh_results_all.csv`: novelty + GLOSH results
@@ -187,3 +198,62 @@ In-depth HDBSCAN:
 └─ requirements.txt
 ```
 ------
+
+**Files over 99MB**
+
+0.Data/0.Raw/snp500_transcripts23to25.csv
+0.Data/2.Processed/1.1_Vectorization_Feb24/sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
+0.Data/2.Processed/1.1_Vectorization_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
+0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
+0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
+4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K150.csv
+
+
+#### Update log as of Mar 23, 2026
+1. add `unique_id` to conduct sample purity check
+2. compare K=80 with K=150 to identify capture subtle nuiance 
+
+**Key Findings as of Mar 23, 2026**
+- Parameter Change (K=150, Cov_Type= Tied)
+- K = 150 might capture more granular insights.
+  (e.g., )
+
+**Novelty Discovery (K=150)**
+(Reference)
+- 4.Clustering/2.Evaluation_Postprocessing/output/novelty_glosh_results/novelty_glosh_result_coresenteces.csv <br/>
+- 4.Clustering/2.Evaluation_Postprocessing/output/novelty_glosh_results/novel_cluster_keywords_K5.csv<br/>
+
+(Results)
+  - Cluster3: Valid 
+    - (Interpretation) AI industry has entered a maturity stage where value is proven through 'Revenue'.
+    - (Keyword) year, support, subscription, currency, constant, revenue, growth, approximately, reiterating, cloud<
+    - (Core Sentence) Third, we expect subscription and support revenue to be lifted by momentum in Data Cloud and some contribution from Agentforce this year,<br/>
+
+  - Cluster0: Valid (?)
+    - (Interpretation) Large-scale share repurchases by Apple ($23.3B).
+    - (Keyword) billion, posted, news, open, dividends, shares, repurchases, apple, presentation, com
+    - (Core Sentence) This included $3.9 billion in dividends and equivalents and $23.3 billion through open market repurchases of 100 million Apple shares.
+
+  - Cluster2: Invalid
+    - (Interpretation) N/A<br/>
+    - (Keyword) results, factors, make, aren, mistake, cause, milestones, materially, discussion, financial<br/>
+    - (Core Sentence) For a discussion of factors that could cause these results to differ materially,<br/>
+  - CLuster4: Invalid
+    - (Interpretation) N/A
+    - (Keyword) billion, year, quarter, revenue, fiscal, growth, capital, president, segment, sales<br/>
+    - (Core Sentence) Depending on market conditions and other factors, our aim is to be in the market each quarter to offset dilution from share-based compensation over a 3-year period.<br/>
+  - Cluster1: Invalid
+    - (Interpretation) N/A
+    - (Keyword) doug, ll, pass, thank, prepared, david, remarks, provide, additional, turn<br/>
+    - (Core Sentence) Thank you, and I'll now pass it on to Doug.
+  
+
+[ ] Validate novel topics by comparing them against training Set 
+[ ] Validate novel topics if they makes sense investigating (based on Glosh output)
+[ ] Evaluate if K=150 Cluster are visually coherent (qualitative evaluation)
+
+[ ] Regenerate the Topic Drift visualization that presented to NB
+[ ] Walkthrough entire pipeline to find any errors and descriptions
+
+[ ] Calibrate UMAP parameter to make it better (Not sure if it's necessary)
+[ ] Label sample sentences(e.g., AI-related sentenced), and track how they are clustered using `unique_ID` 

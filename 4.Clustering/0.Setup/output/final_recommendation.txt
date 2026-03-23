@@ -3,19 +3,19 @@ FINAL RECOMMENDED MODEL (Bootstrap Validated)
 ================================================================================
 
 Optimal Parameters:
-  K (n_components):     100
+  K (n_components):     150
   Covariance Type:      tied
 
 Performance Metrics:
-  BIC:                  4,902,331.09
-  Entropy:              0.0855
-  Mean ARI:             0.7182 ± 0.0495
-  ARI Range:            [0.6277, 0.8279]
+  BIC:                  3,949,652.23
+  Entropy:              0.0388
+  Mean ARI:             0.7677 ± 0.0338
+  ARI Range:            [0.6926, 0.8342]
 
 Stability Assessment: STABLE ✓✓ (Good)
 
 Bootstrap Configuration:
-  Iterations:           5
+  Iterations:           10
   Sample Ratio:         80%
   Random Seed:          42
 
@@ -23,6 +23,6 @@ Bootstrap Configuration:
 TOP 3 ALTERNATIVES
 ================================================================================
 
-1. K=100, cov=tied, ARI=0.7182±0.0495, BIC=4,902,331, entropy=0.0855
-2. K=80, cov=tied, ARI=0.7165±0.0415, BIC=5,124,760, entropy=0.1030
-3. K=20, cov=spherical, ARI=0.6669±0.0666, BIC=3,983,169, entropy=0.0289
+1. K=150, cov=tied, ARI=0.7677±0.0338, BIC=3,949,652, entropy=0.0388
+2. K=10, cov=spherical, ARI=0.7354±0.0973, BIC=4,342,365, entropy=0.0094
+3. K=120, cov=tied, ARI=0.7340±0.0460, BIC=4,542,062, entropy=0.0506

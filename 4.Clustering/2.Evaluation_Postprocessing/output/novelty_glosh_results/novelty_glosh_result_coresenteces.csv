@@ -1,0 +1,16 @@
+novel_cluster,glosh_subcluster,document_id,unique_id,company,novelty_score,glosh_score,is_glosh_outlier,text
+0,-1,117899197.0,4ebf38f1ea2c338b2926c13750d1a3b3,Apple Inc.,10.37425422668457,0.0,False,This included $3.9 billion in dividends and equivalents and $23.3 billion through open market repurchases of 100 million Apple shares.
+0,-1,117973166.0,0d8e655baa4813ecb273d5b4e0b28775,Apple Inc.,10.37425422668457,0.0,False,This included $3.9 billion in dividends and equivalents and $23.3 billion through open market repurchases of 100 million Apple shares.
+0,-1,118405308.0,bc009d4963bab73b6142055095f9127b,"Motorola Solutions, Inc.",10.374309539794922,0.0,False,We've posted an earnings presentation and news release at motorolasolutions.com/investor.
+1,-1,117847994.0,5baff413cb1fc9f689af37ac82d6b066,Lam Research Corporation,3.6608633995056152,0.0,False,"Thank you, and I'll now pass it on to Doug."
+1,-1,118591817.0,449250a9001ea68841b105391c89ff03,Lam Research Corporation,3.661012887954712,0.0,False,Doug will provide some additional detail in his prepared remarks.
+1,-1,119717806.0,e49b850e9034a41aa81d2b69c8625e73,Lam Research Corporation,3.6608633995056152,0.0,False,"Thank you, and I'll now pass it on to Doug."
+2,-1,119894135.0,773da4a1ebb0890e6e1260bafd8765a1,"First Solar, Inc.",2.4978132247924805,0.0,False,"For a discussion of factors that could cause these results to differ materially,"
+2,-1,119950286.0,3dbb90588ace3c12a061327ee8e64c97,Microsoft Corporation,3.185770273208618,0.0,False,although the range of potential outcomes is wider than normal.
+2,-1,122057758.0,59cc4eb5dc1899e0ca0b2264d47206f7,Microsoft Corporation,3.1498351097106934,0.0,False,although the range of potential outcomes remains wider than normal.
+3,-1,118799527.0,8a34ed69d872eafec639c0075e6b1858,"Salesforce, Inc.",3.98964786529541,0.0,False,We expect to deliver fiscal year '26 subscription and support revenue of 9% year-over-year in constant currency.
+3,-1,118799529.0,065c85809ac1a13df38824ef895c5783,"Salesforce, Inc.",3.565239667892456,0.0,False,"Third, we expect subscription and support revenue to be lifted by momentum in Data Cloud and some contribution from Agentforce this year,"
+3,-1,118801080.0,d0c4c154f516ffc94c0e42a1a78355e1,"Salesforce, Inc.",3.98964786529541,0.0,False,We expect to deliver fiscal year '26 subscription and support revenue of 9% year-over-year in constant currency.
+4,-1,120823326.0,1661f0b36f29740386597c8221cd75b1,Intuit Inc.,2.0938236713409424,0.0,False,"Depending on market conditions and other factors, our aim is to be in the market each quarter to offset dilution from share-based compensation over a 3-year period."
+4,-1,120971351.0,98cef526cd63898ddd425ec11812d0d1,"Salesforce, Inc.",1.2721389532089233,0.0,False,"and that has been a success -- incredible success story and with incredible velocity and conversations in OpenTable, Finnair, Grupo Globo, Falabella."
+4,-1,121017194.0,9e185fb1e8e67f757da5e0a0995b6efb,"NetApp, Inc.",2.2007319927215576,0.0,False,"Looking ahead, we expect these growth drivers, along with our laser focus, prioritize investments and robust execution to deliver more company records in FY '26 and beyond."

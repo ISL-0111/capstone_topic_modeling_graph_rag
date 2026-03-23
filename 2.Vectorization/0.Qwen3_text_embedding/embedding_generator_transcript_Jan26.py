@@ -2,6 +2,9 @@
 Purpose: Convert each sentence into a 1024-dimensional embedding with Qwen3 (0.6B)
 Input: Raw transcripts (0.Data/1.Interim/Sample_IT_Feb24/sentence_split_train_23_24.csv, sentence_split_test_2025.csv)
 Output: Sentence-split, cleaned transcripts for 23-24 (train) and 2025 (test). (0.Data/2.Processed/1.1_Vectorization_Feb24/*.jsonl)
+
+!!Note: Change INPUT_CSV path  "sentence_split_train_23_24.csv" or "sentence_split_test_2025.csv" to process train and test separately.
+
 '''
 import os
 import glob
@@ -40,11 +43,12 @@ TARGET_DIM = 1024            # Embedding dimension
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.join(SCRIPT_DIR, "..", "..")
 
-INPUT_CSV = os.path.join(PROJECT_ROOT, "0.Data", "1.Interim", "Sample_IT_Feb24", "sentence_split_train_23_24.csv") # Update this path to the actual CSV file
+INPUT_CSV = os.path.join(PROJECT_ROOT, "0.Data", "1.Interim", "Sample_IT_Feb24", "sentence_split_train_23_24.csv") # Update this path to the actual CSV file, Test and Train seperately run 
 OUTPUT_FOLDER = os.path.join(PROJECT_ROOT, "0.Data", "2.Processed", "1.1_Vectorization_Feb24")
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
-TEXT_COLUMN = "componenttext"  # Column to vectorize
+TEXT_COLUMN = "updated_split"  # Column to vectorize
+ID_COLUMN = "unique_id"  # Preprocessing hash; must be preserved in JSONL for downstream joins
 
 # --- Load Model ---
 print("Loading Qwen3-Embedding-0.6B model...")
@@ -57,13 +61,32 @@ instruction_text = (
     "business topics, financial metrics, and strategic initiatives discussed by company executives."
 )
 
+def _json_safe_scalar(v):
+    """Values safe for json.dumps (no NaN/NaT that break strict JSON consumers)."""
+    if v is None:
+        return None
+    if isinstance(v, pd.Timestamp):
+        return v.isoformat()
+    try:
+        if pd.isna(v):
+            return None
+    except TypeError:
+        pass
+    return v
+
+
+def row_to_json_safe_dict(row: pd.Series) -> dict:
+    return {k: _json_safe_scalar(v) for k, v in row.items()}
+
+
 # --- Process Transcript CSV ---
 def process_transcript_csv(file_path):
     """
     Process earnings call transcript CSV and generate embeddings.
     
     Each row is already a sentence, so we process each row independently.
-    All CSV columns are preserved in the output JSONL.
+    All CSV columns are preserved in the output JSONL (JSON-safe scalars).
+    The unique_id column is required and written explicitly for downstream alignment.
     """
     file_name = os.path.basename(file_path)
     file_base_name = os.path.splitext(file_name)[0]
@@ -102,13 +125,19 @@ def process_transcript_csv(file_path):
         print(f"ERROR: Column '{TEXT_COLUMN}' not found in CSV")
         print(f"Available columns: {list(df.columns)}")
         return
-    
+
+    if ID_COLUMN not in df.columns:
+        print(f"ERROR: Column '{ID_COLUMN}' not found in CSV (required for downstream joins)")
+        print(f"Available columns: {list(df.columns)}")
+        return
+
     if TEST_MODE:
         print(f"Original rows: {original_rows:,}")
         print(f"Test rows: {total_rows} (limited)")
     else:
         print(f"Total rows: {total_rows:,}")
     print(f"Text column: {TEXT_COLUMN}")
+    print(f"ID column: {ID_COLUMN} (preserved in JSONL)")
     print(f"Total columns: {len(df.columns)}")
 
     # --- Resume logic ---
@@ -147,15 +176,22 @@ def process_transcript_csv(file_path):
                 print(f"\nError embedding row {idx}: {e}")
                 continue
 
-            # --- Create output record (preserve ALL CSV columns) ---
-            output_record = row.to_dict()  # Convert entire row to dict
-            
+            # --- Create output record (preserve ALL CSV columns, JSON-safe) ---
+            output_record = row_to_json_safe_dict(row)
+
+            # Explicit unique_id for downstream joins (string; None if missing)
+            uid = row.get(ID_COLUMN)
+            if uid is not None and not (isinstance(uid, float) and pd.isna(uid)):
+                output_record[ID_COLUMN] = str(uid).strip()
+            else:
+                output_record[ID_COLUMN] = None
+
             # Add embedding
             output_record['embedding'] = embedding_list
             output_record['embedding_dim'] = TARGET_DIM
             output_record['embedding_model'] = 'Qwen3-Embedding-0.6B'
             output_record['use_instruction'] = USE_INSTRUCTION
-            
+
             # Add row index for reference
             output_record['row_index'] = idx
 
