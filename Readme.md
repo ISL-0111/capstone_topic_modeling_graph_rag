@@ -6,7 +6,7 @@
 
 ⚠️1. Removed repeated sentences, Vectorized at sentence-level
 
-⚠️2. Selected new parameters (`PCA = 512 + UMAP = 40, K=TBD, Covariance_Type= Tied`)
+⚠️2. Selected new parameters (`PCA = 512 + UMAP = 40, K=150, Covariance_Type= Tied`)
 
 ⚠️3. Added `unique_id` to conduct sample purity-check
 
