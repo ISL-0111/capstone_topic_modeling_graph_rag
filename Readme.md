@@ -2,24 +2,26 @@
 -----
 ***❗️This Repo includes all outputs, except for large files that must be downloaded manually.***
 
+**Updates (as of Mar 24, 2026)**
 
-**Updates (as of Mar 23, 2026**
-⚠️1. Vectorization: Removed repeated sentences +Sentence-level embedding
-⚠️2. Selected new parameters (`PCA = 512 + UMAP = 50, K=150, Covariance_Type= Tied`)
-⚠️3. Added `unique_id` to track each data point
+⚠️1. Removed repeated sentences, Vectorized at sentence-level
+
+⚠️2. Selected new parameters (`PCA = 512 + UMAP = 40, K=TBD, Covariance_Type= Tied`)
+
+⚠️3. Added `unique_id` to conduct sample purity-check
 
 #### About/Overview
 - **Objective**: To automatically discover granular discussion topics from earning calls in 2023-2024 and identifies emerging novel topics in 2025 through NLP analysis.
 >
 - **Data**: IT-sector earning call transcripts from 2023 to 2025 (30 Companies)
 
-  - 2023-2024: Training Set (*63,495 sentences*)
-  - 2025: Test Set (*37,955 sentences*)
+  - 2023-2024: Training Set (*53,680 sentences*)
+  - 2025: Test Set (*27,471 sentences*)
 >
 - **Pipeline** <br/>
 (1) Data Processing: IT industry (CEO Q&A)<br/>
 (2) Vectorization: 1024 dimensional embeddings (Qwen3 0.6B) + Demeaning + L2 normalization<br/>
-(3) Dimensionality Reduction: PCA 256 to UMAP 30<br/>
+(3) Dimensionality Reduction: PCA 512 + UMAP 40<br/>
 (4) Clustering: GMM<br/>
 (5) Evaluation & Post_Processing: Entropy, Topic Drift, Novel topics Detection<br/>
 (6) Visualization: Dashboard<br/>
@@ -81,7 +83,7 @@ Dimensionality Reduction:
 ```
 - Select parameters and execute dimensionality reduction for the initial 1024D embeddings
 - To save time, skip the `Parameter Finder` and run `Dimensionality Reduction` with the preset parameter.
-*Note: Selected presets = PCA(256), UMAP(30), N_NEIGHBORS(30), MIN_DIST(0.05)*
+*Note: Selected presets = PCA(512), UMAP(40), N_NEIGHBORS(30), MIN_DIST(0.05)*
 
 4. **Clustering**
 ```bash
@@ -93,11 +95,11 @@ GMM(Gaussian Mixture Modeling:)
   **/4.Clustering/1.GMM/1.GMM_train.ipynb
   **/4.Clustering/1.GMM/2.GMM_test.ipynb
 ```
-- Grid search over(K=[10,..,100], Covariance types=['tied','diag','spherical']), measuring entropy and BIC
+- Grid search over(K=[30,..,150], Covariance types=['tied','diag','spherical']), measuring entropy and BIC
 - Stability test on the top candidate models measuring ARI(Adjusted Rand Index)
 - Execute GMM clustering
 - To save time, skip the `Parameter Finder`, `Bootstrapping`, and run `GMM` with the preset parameter.
-*Note: Selected presets = K(100), Covariance types(tied)*
+*Note: Selected presets = K(TBD), Covariance types(tied)*
 
 
 5. **Evaluation & Postprocessing**
@@ -145,6 +147,7 @@ In-depth HDBSCAN:
 
 **/4.Clustering/2.Evaluation_Postprocessing/output/novelty_glosh/
   `novelty_glosh_results_all.csv`: novelty + GLOSH results
+  `novel_glosh_result_coresentence.csv`: sentences with the lowest GLOSH scores
   `novel_cluster_{cluster_id}_glosh.html`: per-novel-cluster plots
   `novel_cluster_keywords_K{n_clusters}.csv`: top TF-IDF keywords per novel cluster
   `novelty_overview.html`: discovered novel clusters
@@ -207,53 +210,3 @@ In-depth HDBSCAN:
 0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
 0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
 4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K150.csv
-
-
-#### Update log as of Mar 23, 2026
-1. add `unique_id` to conduct sample purity check
-2. compare K=80 with K=150 to identify capture subtle nuiance 
-
-**Key Findings as of Mar 23, 2026**
-- Parameter Change (K=150, Cov_Type= Tied)
-- K = 150 might capture more granular insights.
-  (e.g., )
-
-**Novelty Discovery (K=150)**
-(Reference)
-- 4.Clustering/2.Evaluation_Postprocessing/output/novelty_glosh_results/novelty_glosh_result_coresenteces.csv <br/>
-- 4.Clustering/2.Evaluation_Postprocessing/output/novelty_glosh_results/novel_cluster_keywords_K5.csv<br/>
-
-(Results)
-  - Cluster3: Valid 
-    - (Interpretation) AI industry has entered a maturity stage where value is proven through 'Revenue'.
-    - (Keyword) year, support, subscription, currency, constant, revenue, growth, approximately, reiterating, cloud<
-    - (Core Sentence) Third, we expect subscription and support revenue to be lifted by momentum in Data Cloud and some contribution from Agentforce this year,<br/>
-
-  - Cluster0: Valid (?)
-    - (Interpretation) Large-scale share repurchases by Apple ($23.3B).
-    - (Keyword) billion, posted, news, open, dividends, shares, repurchases, apple, presentation, com
-    - (Core Sentence) This included $3.9 billion in dividends and equivalents and $23.3 billion through open market repurchases of 100 million Apple shares.
-
-  - Cluster2: Invalid
-    - (Interpretation) N/A<br/>
-    - (Keyword) results, factors, make, aren, mistake, cause, milestones, materially, discussion, financial<br/>
-    - (Core Sentence) For a discussion of factors that could cause these results to differ materially,<br/>
-  - CLuster4: Invalid
-    - (Interpretation) N/A
-    - (Keyword) billion, year, quarter, revenue, fiscal, growth, capital, president, segment, sales<br/>
-    - (Core Sentence) Depending on market conditions and other factors, our aim is to be in the market each quarter to offset dilution from share-based compensation over a 3-year period.<br/>
-  - Cluster1: Invalid
-    - (Interpretation) N/A
-    - (Keyword) doug, ll, pass, thank, prepared, david, remarks, provide, additional, turn<br/>
-    - (Core Sentence) Thank you, and I'll now pass it on to Doug.
-  
-
-[ ] Validate novel topics by comparing them against training Set 
-[ ] Validate novel topics if they makes sense investigating (based on Glosh output)
-[ ] Evaluate if K=150 Cluster are visually coherent (qualitative evaluation)
-
-[ ] Regenerate the Topic Drift visualization that presented to NB
-[ ] Walkthrough entire pipeline to find any errors and descriptions
-
-[ ] Calibrate UMAP parameter to make it better (Not sure if it's necessary)
-[ ] Label sample sentences(e.g., AI-related sentenced), and track how they are clustered using `unique_ID` 

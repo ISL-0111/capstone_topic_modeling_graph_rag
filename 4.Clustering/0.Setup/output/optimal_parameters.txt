@@ -2,18 +2,18 @@
 GMM OPTIMAL PARAMETERS
 ================================================================================
 
-K (n_components):  10
-Covariance Type:   spherical
-BIC Score:         4,342,365.45
-Entropy:           0.0094
-Combined Score:    0.0450
+K (n_components):  140
+Covariance Type:   tied
+BIC Score:         -2,077,275.83
+Entropy:           0.0356
+Combined Score:    0.0466
 
 ================================================================================
 TOP 5 ALTERNATIVES
 ================================================================================
 
-1. K=10, cov=spherical, BIC=4,342,365, entropy=0.0094, score=0.0450
-2. K=150, cov=tied, BIC=3,949,652, entropy=0.0388, score=0.2236
-3. K=130, cov=tied, BIC=4,338,058, entropy=0.0527, score=0.3737
-4. K=120, cov=tied, BIC=4,542,062, entropy=0.0506, score=0.3805
-5. K=140, cov=tied, BIC=4,175,122, entropy=0.0662, score=0.4569
+1. K=140, cov=tied, BIC=-2,077,276, entropy=0.0356, score=0.0466
+2. K=150, cov=tied, BIC=-2,507,881, entropy=0.0458, score=0.0924
+3. K=130, cov=tied, BIC=-1,622,824, entropy=0.0463, score=0.1932
+4. K=120, cov=tied, BIC=-1,491,110, entropy=0.0491, score=0.2325
+5. K=110, cov=tied, BIC=-1,027,058, entropy=0.0503, score=0.2942

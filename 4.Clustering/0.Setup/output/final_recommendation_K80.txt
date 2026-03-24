@@ -1,7 +1,0 @@
-================================================================================
-FINAL RECOMMENDED MODEL (Bootstrap Validated)
-================================================================================
-
-Optimal Parameters:
-  K (n_components):     80
-  Covariance Type:      tied

@@ -7,10 +7,10 @@ Optimal Parameters:
   Covariance Type:      tied
 
 Performance Metrics:
-  BIC:                  3,949,652.23
-  Entropy:              0.0388
-  Mean ARI:             0.7677 ± 0.0338
-  ARI Range:            [0.6926, 0.8342]
+  BIC:                  -2,507,881.45
+  Entropy:              0.0458
+  Mean ARI:             0.8191 ± 0.0301
+  ARI Range:            [0.7507, 0.8737]
 
 Stability Assessment: STABLE ✓✓ (Good)
 
@@ -23,6 +23,6 @@ Bootstrap Configuration:
 TOP 3 ALTERNATIVES
 ================================================================================
 
-1. K=150, cov=tied, ARI=0.7677±0.0338, BIC=3,949,652, entropy=0.0388
-2. K=10, cov=spherical, ARI=0.7354±0.0973, BIC=4,342,365, entropy=0.0094
-3. K=120, cov=tied, ARI=0.7340±0.0460, BIC=4,542,062, entropy=0.0506
+1. K=150, cov=tied, ARI=0.8191±0.0301, BIC=-2,507,881, entropy=0.0458
+2. K=140, cov=tied, ARI=0.7673±0.0369, BIC=-2,077,276, entropy=0.0356
+3. K=130, cov=tied, ARI=0.7625±0.0387, BIC=-1,622,824, entropy=0.0463
