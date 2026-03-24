@@ -201,12 +201,3 @@ In-depth HDBSCAN:
 └─ requirements.txt
 ```
 ------
-
-**Files over 99MB**
-
-0.Data/0.Raw/snp500_transcripts23to25.csv
-0.Data/2.Processed/1.1_Vectorization_Feb24/sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
-0.Data/2.Processed/1.1_Vectorization_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware.jsonl
-0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_test_25_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
-0.Data/2.Processed/1.2_L2_Demean_Feb24/sentence_split_train_23_24_vectorization_20260224_Qwen3_1024_InstrAware_L2_demean.jsonl
-4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K150.csv
