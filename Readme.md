@@ -25,7 +25,7 @@
 
 1. **Clone repo**
 ```bash
-git clone --single-branch -b Topic_Clustering_Internal_0318 https://github.com/danishmaknojia/capstone.git
+git clone --single-branch -b Topic_Clustering_Internal_0329 https://github.com/danishmaknojia/capstone.git
 ```
 
 2. **Intall Python Dependencies**
@@ -154,7 +154,7 @@ Novelty Detection:
 │  ├─ 1.Interim/
 │  ├─ 2.Processed/
 ├─ 1.Data_Preprocessing/
-│  └─ pre_processing_tech_v2.py
+│  └─ pre_processing_tech_v4.py
 ├─ 2.Vectorization/
 │  ├─ 0.Qwen3_text_embedding/
 │  │  └─ embedding_generator_transcript_Jan26.py
