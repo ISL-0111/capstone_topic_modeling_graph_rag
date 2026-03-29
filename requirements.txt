@@ -15,6 +15,7 @@ scikit-learn>=1.3.0
 matplotlib>=3.7.0
 seaborn>=0.12.0
 plotly>=5.14.0
+adjusttext>=0.7  # matplotlib label layout (e.g. drift testing 4.0: from adjustText import adjust_text)
 
 # Natural Language Processing
 nltk>=3.8.1

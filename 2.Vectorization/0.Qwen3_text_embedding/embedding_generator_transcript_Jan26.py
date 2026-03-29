@@ -3,7 +3,7 @@ Purpose: Convert each sentence into a 1024-dimensional embedding with Qwen3 (0.6
 Input: Raw transcripts (0.Data/1.Interim/Sample_IT_Feb24/sentence_split_train_23_24.csv, sentence_split_test_2025.csv)
 Output: Sentence-split, cleaned transcripts for 23-24 (train) and 2025 (test). (0.Data/2.Processed/1.1_Vectorization_Feb24/*.jsonl)
 
-!!Note: Change INPUT_CSV path  "sentence_split_train_23_24.csv" or "sentence_split_test_2025.csv" to process train and test separately.
+!!Note: Change INPUT_CSV path separately(line46) for "sentence_split_train_23_24.csv" or "sentence_split_test_2025.csv" to process train and test separately.
 
 '''
 import os

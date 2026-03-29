@@ -2,28 +2,20 @@
 -----
 ***❗️This Repo includes all outputs, except for large files that must be downloaded manually.***
 
-**Updates (as of Mar 24, 2026)**
-
-⚠️1. Removed repeated sentences, Vectorized at sentence-level
-
-⚠️2. Selected new parameters (`PCA = 512 + UMAP = 40, K=150, Covariance_Type= Tied`)
-
-⚠️3. Added `unique_id` to conduct sample purity-check
-
 #### About/Overview
-- **Objective**: To automatically discover granular discussion topics from earning calls in 2023-2024 and identifies emerging novel topics in 2025 through NLP analysis.
+- **Objective**: To identify topics from earnings calls spanning 2023–2025, while detecting topic drift and emerging trends unique to 2025.
 >
-- **Data**: IT-sector earning call transcripts from 2023 to 2025 (30 Companies)
+- **Data**: Earnings call transcripts from 36 IT sector companies (2023–2025), specifically focused on Executive Q&A sessions.
 
-  - 2023-2024: Training Set (*53,680 sentences*)
-  - 2025: Test Set (*27,471 sentences*)
+  - 2023-2024: Training Set (*53,680 split sentences*)
+  - 2025: Test Set (*27,471 split sentences*)
 >
 - **Pipeline** <br/>
-(1) Data Processing: IT industry (CEO Q&A)<br/>
+(1) Data Preprocessing: Executive Q&A, Sentence Splitting, Remove duplicate entries<br/>
 (2) Vectorization: 1024 dimensional embeddings (Qwen3 0.6B) + Demeaning + L2 normalization<br/>
 (3) Dimensionality Reduction: PCA 512 + UMAP 40<br/>
-(4) Clustering: GMM<br/>
-(5) Evaluation & Post_Processing: Entropy, Topic Drift, Novel topics Detection<br/>
+(4) Clustering: GMM (K=150) <br/>
+(5) Evaluation & Post_Processing: Entropy, Topic Drift, Novel topics detection<br/>
 (6) Visualization: Dashboard<br/>
 
 -----
@@ -59,7 +51,7 @@ https://duke.box.com/s/5otjl6vbo9zao5leky9fww57wyvkp4gq
 ```bash
 **/1.Data_Preprocessing/pre_processing_tech_v3.py
 ```
-- Filter raw transcripts for the IT industry and CEO Q&A segments.
+- Filter raw earnings call transcripts for the IT industry and Exetutive Q&A segments.
 - Clean and tokenize transcripts at the ` sentence level`.
 - Apply an 80th percentile word count threshold to split long sentences.
 
