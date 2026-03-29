@@ -11,12 +11,14 @@
   - 2025: Test Set (*27,471 split sentences*)
 >
 - **Pipeline** <br/>
-(1) Data Preprocessing: Executive Q&A, Sentence Splitting, Remove duplicate entries<br/>
-(2) Vectorization: 1024 dimensional embeddings (Qwen3 0.6B) + Demeaning + L2 normalization<br/>
-(3) Dimensionality Reduction: PCA 512 + UMAP 40<br/>
-(4) Clustering: GMM (K=150) <br/>
-(5) Evaluation & Post_Processing: Entropy, Topic Drift, Novel topics detection<br/>
+(1) **Data Preparation**: Executive Q&A, Sentence Splitting, Remove duplicate entries<br/>
+(2) **Embedding**: Vectorization(1024 dimensional embeddings using Qwen3 0.6B), Refinement(Demeaning + L2 normalization)<br/>
+(3) **Dimensionality Reduction**: Parameter Search, Dimensionality Reduction(PCA 512 + UMAP 40)<br/>
+(4) **Clustering**: Parameter Search(K and Covariance Type), GMM(K=150) <br/>
+(5) **Topic Drift Evaluation, Novelty Detection**: Evaluation & Post_Processing(Entropy, Topic Drift, Novel topics detection)<br/>
 (6) Visualization: Dashboard<br/>
+
+<img width="4312" height="1709" alt="Image" src="https://github.com/user-attachments/assets/c28179dd-1748-4185-b3f3-8c589e9616d1" />
 
 -----
 #### Setup
@@ -47,7 +49,7 @@ https://duke.box.com/s/5otjl6vbo9zao5leky9fww57wyvkp4gq
 ----
 #### Usage
 
-1. **Data Preprocessing**
+1. **Data Prepraration**
 ```bash
 **/1.Data_Preprocessing/pre_processing_tech_v3.py
 ```
@@ -56,11 +58,11 @@ https://duke.box.com/s/5otjl6vbo9zao5leky9fww57wyvkp4gq
 - Apply an 80th percentile word count threshold to split long sentences.
 
 
-2. **Vectorization & Preprocessing**
+2. **Embedding**
 ```bash
 Vectorization: 
   **/2.Vectorization/0.Qwen3_text_embedding/embedding_generator_transcript_Jan26.py
-Preprocessing(Demeaning + L2 Normalization):
+Refinement(Demeaning + L2 Normalization):
   **/2.Vectorization/1.Vector_Preprocessing(Demean, L2)/vector_preprocessing.ipynb
 ```
 - Generate 1024‑dimensional embedding using the Qwen3-0.6B model.
@@ -94,13 +96,13 @@ GMM(Gaussian Mixture Modeling:)
 *Note: Selected presets = K(TBD), Covariance types(tied)*
 
 
-5. **Evaluation & Postprocessing**
+5. **Topic Drift Evaluation, Novelty Detection**
 ```bash
 Entropy evaluation:
   **/4.Clustering/2.Evaluation_Postprocessing/0.Entropy_evaluation.ipynb
-Drift Testing: 
+Topic Drift Evalaution: 
   **/4.Clustering/2.Evaluation_Postprocessing/1.Drift_Testing.ipynb
-In-depth HDBSCAN: 
+Novelty Detection: 
   **/4.Clustering/2.Evaluation_Postprocessing/2.Novelty_GLOSH.ipynb
   **/4.Clustering/2.Evaluation_Postprocessing/2.Manual_GLOSH.ipynb (Optional)
 ```
@@ -110,15 +112,16 @@ In-depth HDBSCAN:
   1) **Novelty Discovery**: Identify 2025 novel topics by measuring distance from the 2023–2024 baseline and clustering them using HDBSCAN to find emerging trends.
   2) Granular Re-clusering(Optional): Run HDBSCAN on high-entropy or high-drift topics for finer-grained insights.
 
-6. **Visualization (TBD)**
+6. **Visualization**
 ```bash
-**/5.Visualization/earning_dashboard.ipynb
+**/5.Visualization/1.GMM_train_visual.ipynb
+**/5.Visualization/2.GMM_test_visual.ipynb
 ```
-- Interactive 2D cluster plot, including TF-IDF, Company names, Entropy ...(TBD)
+- Interactive 2D cluster plot, including TF-IDF, Company names, Entropy
 
 ------
 #### Outputs
-**GMM**
+**Clustering(GMM)**
 ```bash
 **/4.Clustering/1.GMM/output_train/
   `topic_representatives_K150.csv`: Top-3 sentences per topic by max probability
@@ -126,17 +129,15 @@ In-depth HDBSCAN:
   `topic_summary_K150.csv`: Per-topic doc count, avg entropy, avg max prob
   `gmm_soft_probabilities_K150.csv`: Per-sentence soft probs + hard label, entropy, text
 ```
-**Evaluation & Postprocessing**
+**Entropy, Topic Drift Evalaution, Novelty Detection**
 ```bash
 **/4.Clustering/2.Evaluation_Postprocessing/output/entropy_evaluation/cluster_entropy_stats_K100_tied.csv: Cluster quality evalatuon table(Per-topic n_docs, entropy)
 
 **/4.Clustering/2.Evaluation_Postprocessing/output/drift_test/
-  `drift_summary_K150.csv`: Overall topic drift significance summary
-  `topic_share_delta_K150.csv`: Topic-level share change table
-  `loglik_summary_K150.csv`: Frozen-model fit shift summary
-  `topic_centroid_shift_K150.csv`: Topic-level centroid movement summary
-  `company_drift_K150.csv`: Company-level drift summary
-
+  `ai_company_dumbbell_K150.png`: Visualization
+  `ai_consolidation_dot_K150.png`: Visualization
+  `ai_topic_quadrant_K150.png`: Visualization
+  
 **/4.Clustering/2.Evaluation_Postprocessing/output/novelty_glosh/
   `novelty_glosh_results_all.csv`: novelty + GLOSH results
   `novel_glosh_result_coresentence.csv`: sentences with the lowest GLOSH scores
@@ -188,8 +189,10 @@ In-depth HDBSCAN:
 │     ├─ 2.Manual_GLOSH.ipynb
 │     └─ 2.Novelty_GLOSH.ipynb
 ├─ 5.Visualization/
-│  ├─ output/
-│  └─ earning_dashboard.ipynb
+│  ├─ output_test/
+│  ├─ output_train/
+│  └─ 1.GMM_train_visual.ipynb
+│  └─ 2.GMM_test_visual.ipynb
 └─ requirements.txt
 ```
 ------
