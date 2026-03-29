@@ -110,7 +110,7 @@ Novelty Detection:
 - Quantify topic distribution shift between 2023-2024 and 2025, and validate their statistical significance.
 - In-Depth Analysis with HDBSCAN
   1) **Novelty Discovery**: Identify 2025 novel topics by measuring distance from the 2023–2024 baseline and clustering them using HDBSCAN to find emerging trends.
-  2) Granular Re-clusering(Optional): Run HDBSCAN on high-entropy or high-drift topics for finer-grained insights.
+  2) Manual Re-clusering(Optional): Run HDBSCAN on high-entropy or high-drift topics for finer-grained insights.
 
 6. **Visualization**
 ```bash
