@@ -19,3 +19,12 @@
 
 # GMM soft-probability outputs (large CSVs)
 4.Clustering/1.GMM/output_train/gmm_soft_probabilities_K150.csv
+4.Clustering/1.GMM/output_train/gmm_soft_probabilities_with_embedding_K150.csv
+
+# -----------------------------------------------------------------------------
+# Local notebooks / ontology outputs (user-requested)
+# -----------------------------------------------------------------------------
+/6.Hierachical_Clustering_Test/
+/6.Ontology/workplan_ontology.md
+/6.Ontology/Output/
+/6.Ontology/Output/**

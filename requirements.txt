@@ -31,6 +31,9 @@ pathlib2>=2.3.7  # For better pathlib compatibility
 requests>=2.31.0
 python-dotenv>=1.0.0
 
+# Dashboard
+streamlit>=1.30.0
+
 # Optional: Deep Learning (if using transformers directly)
 # transformers>=4.30.0
 # torch>=2.0.0
